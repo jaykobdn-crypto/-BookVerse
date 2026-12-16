@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BookVerse</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0618">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -219,5 +223,6 @@ const user={id:async()=>u.uid,isOwner:async()=>u.email===OWNER_EMAIL,name:async(
 window.claude={use:async n=>n==="user"?user:n==="db"?db:null};window.boot()})
 }catch(e){g("gerr").textContent="أكمل إعدادات Firebase في أعلى ملف index.html."}
 </script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
