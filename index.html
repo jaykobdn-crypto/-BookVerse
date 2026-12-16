@@ -39,7 +39,9 @@ main{flex:1;min-height:0;position:relative}
 .pair img{width:44%;border-radius:12px;box-shadow:0 18px 30px #0009}
 .tag{background:#ffd23f;color:#2b1055;border-radius:99px;padding:0 12px;font-weight:700}
 .acts{position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;gap:12px}
-.acts button,.up{width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.4rem;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fff4;line-height:1.1}
+.acts a{text-decoration:none}
+.slide h2{font-size:2rem}
+.acts button,.acts a,.up{width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.4rem;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fff4;line-height:1.1}
 .acts small{font-size:.7rem}
 .up{background:linear-gradient(135deg,#00e5c3,#7b2cff);flex-direction:row;cursor:pointer}
 .g{background:var(--box);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
@@ -77,8 +79,8 @@ footer i{width:70px}
 <button id="fab" aria-label="Instagram" aria-expanded="false"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i></button></header>
 <main>
 <div class="view" id="home">
-<section class="slide hero"><span class="tag" data-en="By the author">من قلم الكاتب</span><h2 data-en="Novels by Okba Dendani">روايات عقبة دنداني</h2><div class="pair"><img data-c="b1" alt="It Was Always Her" decoding="async"><img data-c="b2" alt="The Last Signal" decoding="async"></div><p data-en="Scroll down and start reading ↓">انزل واكتشف الروايتين ↓</p></section>
-<div id="mine" style="display:contents"></div><div id="posts" style="display:contents"></div></div>
+
+<div id="mine" style="display:contents"></div><div id="posts" style="display:contents"></div><div id="feed" style="display:contents"></div><div id="sent" style="height:1px"></div></div>
 <div class="view" id="vcats" hidden><h2 data-en="The most famous and successful, by genre">الأشهر والأنجح في كل نوع</h2><div id="cats"></div><div id="shelf"></div></div>
 <div class="view" id="vadd" hidden><h2 data-en="Publish your book">انشر كتابك</h2><div id="mywr"></div><p class="m" data-en="Your writing appears after the owner’s approval. Phone and email stay private.">تظهر كتابتك بعد موافقة المشرف. الهاتف والإيميل تبقى سرّية.</p><div class="g">
 <input id="f0" maxlength="100" placeholder="عنوان الكتاب" data-ph="Book title"><textarea id="f1" rows="3" maxlength="800" placeholder="ملخص الكتاب" data-ph="Summary"></textarea><textarea id="f2" rows="6" maxlength="30000" placeholder="نص كتابتك" data-ph="Your text"></textarea><select id="fc" aria-label="القسم" style="width:100%;margin-bottom:8px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:var(--box);color:var(--ink)"></select><input id="f3" maxlength="50" placeholder="الاسم" data-ph="First name"><input id="f4" maxlength="50" placeholder="اللقب" data-ph="Last name"><input id="f5" maxlength="60" placeholder="حساب الإنستغرام" data-ph="Instagram account"><input id="f6" maxlength="30" type="tel" placeholder="رقم الهاتف" data-ph="Phone number"><input id="f7" maxlength="100" type="email" placeholder="الإيميل" data-ph="Email">
@@ -183,10 +185,20 @@ $("psend").onclick=async()=>{const v=[0,1,2,3,4,5,6,7].map(i=>$("f"+i).value.tri
 const[title,summary,text,first,last,insta,phone,email]=v;if(await send("subs",{title,summary,text,first,last,insta,phone,email,cat:+$("fc").value,at:Date.now(),by:uid},"pmsg")){for(let i=0;i<8;i++)$("f"+i).value="";mywr()}};
 $("csend").onclick=async()=>{const x=$("ct").value.trim();if(x&&await send("comments",{text:x},"cmsg"))$("ct").value=""};
 $("chsend").onclick=async()=>{const x=$("cm").value.trim(),n=$("cn").value.trim();if(!x||!n)return;put("cn",n);if(await send("chat",{n,t:x,at:Date.now()},"chmsg"))$("cm").value=""};
+const GR=["linear-gradient(160deg,#ff2e74,#3a0b52)","linear-gradient(160deg,#00c9a7,#0b3a5c)","linear-gradient(160deg,#ffb347,#7a1f5c)","linear-gradient(160deg,#7b2cff,#0a0618)","linear-gradient(160deg,#ff6b6b,#2b1055)","linear-gradient(160deg,#36d1dc,#5b2c83)","linear-gradient(160deg,#f7971e,#3a0b52)","linear-gradient(160deg,#11998e,#1d0b36)"];
+let pool=[],pi=0,fn=0,io;
+function mkPool(){pool=[];PICKS.forEach((c,ci)=>{c[2].forEach((b,i)=>pool.push({t:b[en?1:0],a:b[2],q:/[ا-ي]/.test(b[2])?b[0]:b[1],g:c[en?1:0],k:"c"+ci+"_"+i}));MORE[ci].forEach((x,i)=>{const[a,b]=x.split("|");pool.push({t:a,a:b||"",q:a,g:c[en?1:0],k:"m"+ci+"_"+i})})});
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}pi=0}
+function fslide(it,n){const d=el("section","","slide");d.style.background=GR[n%GR.length];d.append(el("span","📚 "+it.g,"tag"),el("h2",it.t),el("p",it.a));
+const a=el("div","","acts"),r=el("a","📖");r.href=(/[ا-ي]/.test(it.q)?"https://archive.org/search?query=":"https://openlibrary.org/search?q=")+encodeURIComponent(it.q+" "+it.a);r.target="_blank";r.rel="noopener";r.setAttribute("aria-label",t("اقرأ","Read"));a.append(r);
+if(uid&&db){const s=el("button",mylib[it.k]?"✅":"🔖");s.setAttribute("aria-label",t("حفظ","Save"));s.onclick=()=>mut("lib",o=>{if(o[it.k])delete o[it.k];else o[it.k]={t:it.t,a:it.a,q:it.q,at:Date.now()};mylib=o;return o}).then(()=>{s.textContent=mylib[it.k]?"✅":"🔖";mine();pstat()}).catch(()=>{});a.append(s)}
+d.append(a);return d}
+function more(n){for(let i=0;i<n;i++){if(pi>=pool.length)mkPool();$("feed").append(fslide(pool[pi++],fn++))}}
+function feedInit(){$("feed").innerHTML="";mkPool();fn=0;more(6);if(!io){io=new IntersectionObserver(e=>{if(e[0].isIntersecting)more(6)},{root:$("home"),rootMargin:"900px"});io.observe($("sent"))}}
 function draw(){R.lang=en?"en":"ar";R.dir=en?"ltr":"rtl";
 document.querySelectorAll("[data-en]").forEach(e=>{e.dataset.ar??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
 document.querySelectorAll("[data-ph]").forEach(e=>{e.dataset.pa??=e.placeholder;e.placeholder=en?e.dataset.ph:e.dataset.pa});
-const fc=$("fc"),sel=fc.value;fc.innerHTML="";PICKS.forEach((c,i)=>{const o=el("option",t("القسم: ","Section: ")+c[en?1:0]);o.value=i;fc.append(o)});fc.value=sel||0;$("lang").textContent=en?"Ar":"En";mine();shelf();lists()}
+const fc=$("fc"),sel=fc.value;fc.innerHTML="";PICKS.forEach((c,i)=>{const o=el("option",t("القسم: ","Section: ")+c[en?1:0]);o.value=i;fc.append(o)});fc.value=sel||0;$("lang").textContent=en?"Ar":"En";mine();shelf();lists();feedInit()}
 $("lang").onclick=()=>{en=!en;draw()};
 $("theme").onclick=()=>{R.dataset.theme=R.dataset.theme==="light"?"dark":"light"};
 $("fab").onclick=()=>{$("menu").hidden=!$("menu").hidden;$("fab").setAttribute("aria-expanded",!$("menu").hidden)};
