@@ -40,7 +40,11 @@ main{flex:1;min-height:0;position:relative}
 .tag{background:#ffd23f;color:#2b1055;border-radius:99px;padding:0 12px;font-weight:700}
 .acts{position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;gap:12px}
 .acts a{text-decoration:none}
-.slide h2{font-size:2rem}
+.slide h2{font-size:1.7rem;margin:4px 0}
+.cvw{width:min(54vw,240px);aspect-ratio:2/3;border-radius:6px 14px 14px 6px;box-shadow:0 14px 30px #000a;overflow:hidden}
+.cvw img{width:100%;height:100%;object-fit:cover;display:block}
+.gc{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;color:#fff;font:700 1.2rem/1.4 Amiri,serif;border-inline-start:8px solid #ffffff55}
+.gc small{font:400 .8rem Tajawal,sans-serif;opacity:.85}
 .acts button,.acts a,.up{width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.4rem;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #fff4;line-height:1.1}
 .acts small{font-size:.7rem}
 .up{background:linear-gradient(135deg,#00e5c3,#7b2cff);flex-direction:row;cursor:pointer}
@@ -185,11 +189,21 @@ $("psend").onclick=async()=>{const v=[0,1,2,3,4,5,6,7].map(i=>$("f"+i).value.tri
 const[title,summary,text,first,last,insta,phone,email]=v;if(await send("subs",{title,summary,text,first,last,insta,phone,email,cat:+$("fc").value,at:Date.now(),by:uid},"pmsg")){for(let i=0;i<8;i++)$("f"+i).value="";mywr()}};
 $("csend").onclick=async()=>{const x=$("ct").value.trim();if(x&&await send("comments",{text:x},"cmsg"))$("ct").value=""};
 $("chsend").onclick=async()=>{const x=$("cm").value.trim(),n=$("cn").value.trim();if(!x||!n)return;put("cn",n);if(await send("chat",{n,t:x,at:Date.now()},"chmsg"))$("cm").value=""};
+const BESTX=["أولاد حارتنا|نجيب محفوظ", "ثلاثية القاهرة|نجيب محفوظ", "اللص والكلاب|نجيب محفوظ", "الحرافيش|نجيب محفوظ", "موسم الهجرة إلى الشمال|الطيب صالح", "مدن الملح|عبد الرحمن منيف", "الخبز الحافي|محمد شكري", "رجال في الشمس|غسان كنفاني", "ما تبقى لكم|غسان كنفاني", "ساق البامبو|سعود السنعوسي", "فئران أمي حصة|سعود السنعوسي", "موت صغير|محمد حسن علوان", "ترمي بشرر|عبده خال", "أرض زيكولا|عمرو عبد الحميد", "عمارة يعقوبيان|علاء الأسواني", "الطنطورية|رضوى عاشور", "الفيل الأزرق|أحمد مراد", "1919|أحمد مراد", "تراب الماس|أحمد مراد", "ظل الأفعى|يوسف زيدان", "النبطي|يوسف زيدان", "أنت لي|منى المرشود", "قواعد العشق الأربعون|Elif Shafak", "غابة نرويجية|Haruki Murakami", "The Hunger Games|Suzanne Collins", "Twilight|Stephenie Meyer", "Percy Jackson and the Lightning Thief|Rick Riordan", "The Kite Runner|Khaled Hosseini", "A Thousand Splendid Suns|Khaled Hosseini", "To Kill a Mockingbird|Harper Lee", "The Great Gatsby|F. Scott Fitzgerald", "Crime and Punishment|Fyodor Dostoevsky", "One Hundred Years of Solitude|Gabriel García Márquez", "The Catcher in the Rye|J.D. Salinger", "Life of Pi|Yann Martel", "The Psychology of Money|Morgan Housel", "Verity|Colleen Hoover", "The Seven Husbands of Evelyn Hugo|Taylor Jenkins Reid", "Where the Crawdads Sing|Delia Owens", "The Midnight Library|Matt Haig"];
+const GC=[["#ff2e74","#3a0b52"],["#00c9a7","#0b3a5c"],["#f7971e","#7a1f5c"],["#7b2cff","#1d0b36"],["#36d1dc","#5b2c83"],["#11998e","#1d0b36"]];
 const GR=["linear-gradient(160deg,#ff2e74,#3a0b52)","linear-gradient(160deg,#00c9a7,#0b3a5c)","linear-gradient(160deg,#ffb347,#7a1f5c)","linear-gradient(160deg,#7b2cff,#0a0618)","linear-gradient(160deg,#ff6b6b,#2b1055)","linear-gradient(160deg,#36d1dc,#5b2c83)","linear-gradient(160deg,#f7971e,#3a0b52)","linear-gradient(160deg,#11998e,#1d0b36)"];
 let pool=[],pi=0,fn=0,io;
 function mkPool(){pool=[];PICKS.forEach((c,ci)=>{c[2].forEach((b,i)=>pool.push({t:b[en?1:0],a:b[2],q:/[ا-ي]/.test(b[2])?b[0]:b[1],g:c[en?1:0],k:"c"+ci+"_"+i}));MORE[ci].forEach((x,i)=>{const[a,b]=x.split("|");pool.push({t:a,a:b||"",q:a,g:c[en?1:0],k:"m"+ci+"_"+i})})});
+BESTX.forEach((x,i)=>{const[a,b]=x.split("|");pool.push({t:a,a:b,q:a,g:"🔥 "+t("الأكثر قراءة","Most read"),k:"s"+i})});
 for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}pi=0}
-function fslide(it,n){const d=el("section","","slide");d.style.background=GR[n%GR.length];d.append(el("span","📚 "+it.g,"tag"),el("h2",it.t),el("p",it.a));
+async function coverFor(it){const key="cv:"+it.k;try{const c=localStorage.getItem(key);if(c)return c}catch(e){}let u=null;
+try{const r=await fetch("https://www.googleapis.com/books/v1/volumes?maxResults=1&q="+encodeURIComponent("intitle:"+it.q+(it.a?" inauthor:"+it.a:"")));const l=(await r.json()).items?.[0]?.volumeInfo?.imageLinks;u=((l?.thumbnail||l?.smallThumbnail||"")+"").replace("http:","https:").replace("zoom=1","zoom=2")||null}catch(e){}
+if(!u){try{const r=await fetch("https://openlibrary.org/search.json?limit=1&fields=cover_i&q="+encodeURIComponent(it.q+" "+it.a));const id=(await r.json()).docs?.[0]?.cover_i;if(id)u="https://covers.openlibrary.org/b/id/"+id+"-L.jpg"}catch(e){}}
+if(u)try{localStorage.setItem(key,u)}catch(e){}return u}
+function fslide(it,n){const d=el("section","","slide");d.style.background=GR[n%GR.length];
+const w=el("div","","cvw"),g=el("div","","gc"),c=GC[n%GC.length];g.style.background="linear-gradient(160deg,"+c[0]+","+c[1]+")";g.append(el("span",it.t),el("small",it.a));w.append(g);
+coverFor(it).then(u=>{if(!u)return;const i=new Image();i.alt=it.t;i.decoding="async";i.onload=()=>w.replaceChildren(i);i.src=u}).catch(()=>{});
+d.append(el("span",it.g,"tag"),w,el("h2",it.t),el("p",it.a));
 const a=el("div","","acts"),r=el("a","📖");r.href=(/[ا-ي]/.test(it.q)?"https://archive.org/search?query=":"https://openlibrary.org/search?q=")+encodeURIComponent(it.q+" "+it.a);r.target="_blank";r.rel="noopener";r.setAttribute("aria-label",t("اقرأ","Read"));a.append(r);
 if(uid&&db){const s=el("button",mylib[it.k]?"✅":"🔖");s.setAttribute("aria-label",t("حفظ","Save"));s.onclick=()=>mut("lib",o=>{if(o[it.k])delete o[it.k];else o[it.k]={t:it.t,a:it.a,q:it.q,at:Date.now()};mylib=o;return o}).then(()=>{s.textContent=mylib[it.k]?"✅":"🔖";mine();pstat()}).catch(()=>{});a.append(s)}
 d.append(a);return d}
