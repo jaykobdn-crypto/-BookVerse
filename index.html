@@ -40,6 +40,10 @@ main{flex:1;min-height:0;position:relative}
 .tag{background:#ffd23f;color:#2b1055;border-radius:99px;padding:0 12px;font-weight:700}
 .acts{position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;gap:12px}
 .acts a{text-decoration:none}
+select{width:100%;margin-bottom:8px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:var(--box);color:var(--ink);font:inherit}
+.qcard{max-width:92%;padding:22px;border-radius:22px;background:#ffffff1f;border:1px solid #fff4}
+.qt{font:700 1.7rem/1.9 Amiri,serif;margin:0 0 8px}
+.rv{font-size:.9rem;opacity:.9;min-height:1.4em}
 .slide h2{font-size:1.7rem;margin:4px 0}
 .cvw{width:min(54vw,240px);aspect-ratio:2/3;border-radius:6px 14px 14px 6px;box-shadow:0 14px 30px #000a;overflow:hidden}
 .cvw img{width:100%;height:100%;object-fit:cover;display:block}
@@ -84,19 +88,20 @@ footer i{width:70px}
 <main>
 <div class="view" id="home">
 
-<div id="mine" style="display:contents"></div><div id="posts" style="display:contents"></div><div id="feed" style="display:contents"></div><div id="sent" style="height:1px"></div></div>
-<div class="view" id="vcats" hidden><h2 data-en="The most famous and successful, by genre">الأشهر والأنجح في كل نوع</h2><div id="cats"></div><div id="shelf"></div></div>
-<div class="view" id="vadd" hidden><h2 data-en="Publish your book">انشر كتابك</h2><div id="mywr"></div><p class="m" data-en="Your writing appears after the owner’s approval. Phone and email stay private.">تظهر كتابتك بعد موافقة المشرف. الهاتف والإيميل تبقى سرّية.</p><div class="g">
-<input id="f0" maxlength="100" placeholder="عنوان الكتاب" data-ph="Book title"><textarea id="f1" rows="3" maxlength="800" placeholder="ملخص الكتاب" data-ph="Summary"></textarea><textarea id="f2" rows="6" maxlength="30000" placeholder="نص كتابتك" data-ph="Your text"></textarea><select id="fc" aria-label="القسم" style="width:100%;margin-bottom:8px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:var(--box);color:var(--ink)"></select><input id="f3" maxlength="50" placeholder="الاسم" data-ph="First name"><input id="f4" maxlength="50" placeholder="اللقب" data-ph="Last name"><input id="f5" maxlength="60" placeholder="حساب الإنستغرام" data-ph="Instagram account"><input id="f6" maxlength="30" type="tel" placeholder="رقم الهاتف" data-ph="Phone number"><input id="f7" maxlength="100" type="email" placeholder="الإيميل" data-ph="Email">
+<div id="mine" style="display:contents"></div><div id="top" style="display:contents"></div><div id="posts" style="display:contents"></div><div id="feed" style="display:contents"></div><div id="sent" style="height:1px"></div></div>
+<div class="view" id="vcats" hidden><button id="qz">🎯 ماذا أقرأ؟</button><h2 data-en="The most famous and successful, by genre">الأشهر والأنجح في كل نوع</h2><div id="cats"></div><div id="shelf"></div></div>
+<div class="view" id="vadd" hidden><h2 data-en="Publish your book or chapter">انشر كتابك أو فصلك</h2><div id="mywr"></div><p class="m" data-en="Your writing appears after the owner’s approval. Phone and email stay private.">تظهر كتابتك بعد موافقة المشرف. الهاتف والإيميل تبقى سرّية.</p><div class="g">
+<input id="f0" maxlength="100" placeholder="عنوان الكتاب أو الفصل" data-ph="Book or chapter title"><textarea id="f1" rows="3" maxlength="800" placeholder="ملخص الكتاب" data-ph="Summary"></textarea><textarea id="f2" rows="6" maxlength="30000" placeholder="نص كتابتك" data-ph="Your text"></textarea><select id="fc" aria-label="القسم" style="width:100%;margin-bottom:8px;padding:8px 14px;border-radius:16px;border:1px solid var(--line);background:var(--box);color:var(--ink)"></select><input id="f3" maxlength="50" placeholder="الاسم" data-ph="First name"><input id="f4" maxlength="50" placeholder="اللقب" data-ph="Last name"><input id="f5" maxlength="60" placeholder="حساب الإنستغرام" data-ph="Instagram account"><input id="f6" maxlength="30" type="tel" placeholder="رقم الهاتف" data-ph="Phone number"><input id="f7" maxlength="100" type="email" placeholder="الإيميل" data-ph="Email">
 <button class="go" id="psend" style="border-radius:16px!important" data-en="Send my writing">أرسل كتابتي</button> <span id="pmsg" role="status"></span></div></div>
-<div class="view" id="vchat" hidden><h2 data-en="Discussion room">غرفة النقاش</h2><p class="m" data-en="The account name and email of those who enter are visible to the app owner only.">يظهر اسم حسابك وبريدك لصاحب التطبيق وحده.</p><div id="room"></div><div class="g"><input id="cn" maxlength="30" placeholder="اسمك" data-ph="Your name"><textarea id="cm" rows="2" maxlength="500" placeholder="اكتب رأيك في الكتب…" data-ph="Share your thoughts on books…"></textarea><button class="go" id="chsend" style="border-radius:16px!important" data-en="Send">إرسال</button> <span id="chmsg" role="status"></span></div></div>
-<div class="view" id="vcom" hidden><h2 data-en="Write to the author">علّق للكاتب</h2><div class="g"><p data-en="Only the author sees this." class="m">يصل التعليق للكاتب وحده.</p><textarea id="ct" rows="4" maxlength="2000" placeholder="اكتب تعليقك" data-ph="Write your comment"></textarea><button class="go" id="csend" style="border-radius:16px!important" data-en="Send">إرسال</button> <span id="cmsg" role="status"></span></div></div>
-<div class="view" id="vlib" hidden><h2 data-en="My profile">ملفي الشخصي</h2><div class="g" id="prof"><p id="pstat" class="m"></p></div><h3 data-en="Saved books">🔖 الكتب المحفوظة</h3><div id="saved"></div><h3 data-en="My published writings">📝 كتاباتي</h3><div id="mypub"></div></div>
-<div class="view" id="vadm" hidden><h2 data-en="Owner box">خانة المشرف</h2><div id="inbox"></div></div>
+<div class="view" id="vchat" hidden><h2 data-en="Discussion room">غرفة النقاش</h2><p class="m" data-en="The account name and email of those who enter are visible to the app owner only.">يظهر اسم حسابك وبريدك لصاحب التطبيق وحده.</p><p id="rmn" class="m"></p><button id="rmg" data-en="General room">🌐 الغرفة العامة</button><div id="room"></div><div class="g"><input id="cn" maxlength="30" placeholder="اسمك" data-ph="Your name"><textarea id="cm" rows="2" maxlength="500" placeholder="اكتب رأيك في الكتب…" data-ph="Share your thoughts on books…"></textarea><button class="go" id="chsend" style="border-radius:16px!important" data-en="Send">إرسال</button> <span id="chmsg" role="status"></span></div></div>
+<div class="view" id="vcom" hidden><h2 data-en="Write to the author">علّق للكاتب</h2><div class="g"><p data-en="Only the author sees this." class="m">يصل التعليق للكاتب وحده.</p><select id="ck" aria-label="النوع"><option value="c">تعليق</option><option value="q">سؤال للكاتب</option></select><textarea id="ct" rows="4" maxlength="2000" placeholder="اكتب تعليقك" data-ph="Write your comment"></textarea><button class="go" id="csend" style="border-radius:16px!important" data-en="Send">إرسال</button> <span id="cmsg" role="status"></span></div></div>
+<div class="view" id="vlib" hidden><h2 data-en="My profile">ملفي الشخصي</h2><div class="g" id="prof"><p id="pstat" class="m"></p></div><h3 data-en="Saved books">🔖 الكتب المحفوظة</h3><div id="gm"></div><div id="saved"></div><h3 data-en="My published writings">📝 كتاباتي</h3><div id="mypub"></div></div>
+<div class="view" id="vadm" hidden><h2 data-en="Owner box">خانة المشرف</h2><div id="otools"></div><div id="inbox"></div></div>
 </main>
 <footer id="tabs"><button data-v="home" aria-label="Home" aria-pressed="true">📚</button><button data-v="vcats" aria-label="Sections">🗂️</button><i></i><button data-v="vchat" aria-label="Discussion">💬</button><button data-v="vlib" aria-label="My profile">👤</button></footer>
 <button id="plus" class="go" data-v="vadd" aria-label="Publish your book">＋</button>
 <div id="menu" hidden><a class="btn" href="https://www.instagram.com/jaykob_dn" target="_blank" rel="noopener" data-en="Follow me">تابعني</a><a class="btn" href="https://ig.me/m/jaykob_dn" target="_blank" rel="noopener" data-en="Message me">راسلني</a></div>
+<div id="dlg" hidden style="position:fixed;inset:0;z-index:12;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px"><div class="g" style="max-width:420px;width:100%;background:#1d0b36;color:#fff"><h3 id="dt"></h3><div id="ds"></div><textarea id="dx" rows="3" maxlength="300"></textarea><button class="go" id="dok" style="border-radius:16px!important"></button> <button id="dno">✕</button></div></div>
 <div id="reader" hidden><div class="bar"><button id="close" aria-label="Close">✕</button><button id="rcom" aria-label="Comment">💬</button></div><div id="pages"></div></div>
 <script>
 const $=id=>document.getElementById(id),R=document.documentElement;
@@ -132,7 +137,7 @@ const drop=async(col,p)=>{const d=db.doc(col+"/"+p.u),o={...(await d.get()).data
 async function send(col,data,m){try{if(!db||!uid)throw 0;await mut(col,o=>(o[uniq()]=data,o));$(m).textContent=t("وصل ✓","Sent ✓");return true}catch(e){$(m).textContent=t("لم يتم الإرسال. ادخل بحسابك.","Not sent. Please sign in.");return false}}
 function go(v){document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!==v);document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
 let cur="";
-async function read(f,id,name){cur=name;$("reader").hidden=false;const p=$("pages");p.textContent="…";try{const pdf=await pdfjsLib.getDocument({data:await(await fetch(f)).arrayBuffer()}).promise;p.textContent="";count(id,"r");
+async function read(f,id,name){cur=name;$("reader").hidden=false;const p=$("pages");p.textContent="…";try{const pdf=await pdfjsLib.getDocument({data:await(await fetch(f)).arrayBuffer()}).promise;p.textContent="";count(id,"r");bump("r");
 for(let n=1;n<=pdf.numPages&&!$("reader").hidden;n++){const g=await pdf.getPage(n),v=g.getViewport({scale:1.6}),c=el("canvas");c.width=v.width;c.height=v.height;c.style.cssText="display:block;width:100%;max-width:800px;margin:8px auto";c.oncontextmenu=e=>e.preventDefault();p.append(c);await g.render({canvasContext:c.getContext("2d"),viewport:v}).promise}
 const b=el("button","💬 "+t("انتهيت؟ علّق للكاتب","Finished? Comment"));b.onclick=()=>$("rcom").click();p.append(b)}catch(e){p.textContent=t("تعذّر فتح الكتاب.","Couldn’t open the book.")}}
 $("close").onclick=()=>$("reader").hidden=true;
@@ -142,7 +147,7 @@ function mine(){clearTimeout(mq);mq=setTimeout(mineNow,40)}
 function pstat(){const c=counts[uid]||{},k=x=>Object.keys(c).filter(y=>y[0]===x).length;$("pstat").textContent="📖 "+k("r")+"   🔖 "+(k("d")+Object.keys(mylib).length)+"   📝 "+posts.filter(p=>p.by===uid).length}
 function mineNow(){const sy=$("home").scrollTop,sg=[en,owner,!!assets,JSON.stringify(files),JSON.stringify(mylib),BOOKS.map(([id])=>{const n=k=>Object.values(counts).filter(c=>c[k+id]).length;return n("r")+","+n("d")+","+(counts[uid]?.["d"+id]?1:0)}).join("|"),Object.values(counts).map(c=>Object.keys(c).filter(k=>k[0]==="s").map(k=>k+c[k]).join()).join()].join("#");
 if(sg===lastSig)return;lastSig=sg;$("mine").innerHTML="";$("saved").innerHTML="";BOOKS.forEach(([id,name,src])=>{
-const d=el("section","","slide"),i=el("img","","cv");i.src=cover[id];i.alt=name;i.decoding="async";d.style.background=PAL[id];d.append(i,el("h3",name));
+const d=el("section","","slide"),i=el("img","","cv");i.src=cover[id];i.alt=name;i.decoding="async";d.style.background=PAL[id];d.append(el("span","✍️ "+t("من قلمي","From my pen"),"tag"),i,el("h3",name));
 const f=files[id],have=counts[uid]?.["d"+id],n=k=>Object.values(counts).filter(c=>c[k+id]).length;
 const st=Object.values(counts).map(c=>c["s"+id]).filter(Boolean),avg=st.length?(st.reduce((a,b)=>a+b)/st.length).toFixed(1):"–";
 const soon=()=>{if(!d.querySelector(".soon"))d.append(el("p",t("الكتاب قريباً","Book coming soon"),"soon"))};
@@ -156,7 +161,7 @@ $("mine").append(d);
 if(have&&f){const b=el("button","📖 "+name,"g");b.onclick=()=>read(f,id,name);$("saved").append(b)}});
 Object.entries(mylib).sort((a,b)=>b[1].at-a[1].at).forEach(([k,v])=>{const r=el("div","","g bk"),x=el("div");x.append(el("b",v.t),el("br"),el("span",v.a,"m"));r.append(x,rd(v.q,v.a));$("saved").append(r)});
 if(!$("saved").children.length)$("saved").append(el("p",t("لم تحفظ أي كتاب بعد.","No saved books yet.")));$("home").scrollTop=sy;pstat()}
-const rd=(q,a)=>{const u=rurl(q),k=el("a",u?"📖 "+t("اقرأ","Read"):"📩 "+t("اطلبه","Request"),"btn sm");k.href=u||"https://ig.me/m/jaykob_dn";k.target="_blank";k.rel="noopener";return k};
+const rd=(q,a)=>{const f=CAT[q],k=el(f?"button":"span",f?"📖 "+t("اقرأ","Read"):"");if(f){k.className="btn sm";k.onclick=()=>read(f,"x",q)}return k};
 function shelf(){$("cats").innerHTML="";[["الأحدث","Latest"],...PICKS].forEach((c,j)=>{const i=j-1,b=el("button",(i<0?"🆕 ":"")+c[en?1:0]);b.setAttribute("aria-pressed",i===cat);b.onclick=()=>{cat=i;shelf()};$("cats").append(b)});
 $("shelf").innerHTML="";const w=(cat<0?posts.slice():posts.filter(p=>p.cat===cat)).sort((x,y)=>(y.at||0)-(x.at||0));
 w.forEach(p=>$("shelf").append(card(p,false,true)));
@@ -169,7 +174,7 @@ PICKS[cat][2].forEach((b,i)=>top.append(row(b[en?1:0],b[2],/[ا-ي]/.test(b[2])?
 const m=el("div","","g");m.append(el("h3",t("المزيد من الترشيحات","More picks")));
 MORE[cat].forEach((x,i)=>{const[a,b]=x.split("|");m.append(row(a,b||"",a,"m"+cat+"_"+i))});
 $("shelf").append(top,m)}
-const card=(p,full,flat)=>{const d=el("div","",full||flat?"g":"slide");d.append(el("h3",p.title),el("p",p.first+" "+p.last+(p.insta?" · "+p.insta:"")),el("p",p.summary));const x=el("details"),b=el("p",p.text);b.style.whiteSpace="pre-wrap";x.append(el("summary",t("اقرأ النص","Read the text")),b);d.append(x);if(full)d.append(el("p",t("الهاتف: ","Phone: ")+p.phone),el("p",t("الإيميل: ","Email: ")+p.email));return d};
+const card=(p,full,flat)=>{const d=el("div","",full||flat?"g":"slide");d.append(el("h3",p.title),el("p",p.first+" "+p.last+(p.insta?" · "+p.insta:"")),el("p",p.summary));if(full){const x=el("details"),b=el("p",p.text);b.style.whiteSpace="pre-wrap";x.append(el("summary",t("اقرأ النص","Read the text")),b);d.append(x)}else{const x=el("button","📖 "+t("اقرأ","Read"));x.onclick=()=>readText(p);d.append(x)}if(full)d.append(el("p",t("الهاتف: ","Phone: ")+p.phone),el("p",t("الإيميل: ","Email: ")+p.email));return d};
 async function mywr(){const box=$("mywr");box.innerHTML="";if(!db||!uid)return;let pend=[];try{const x=await db.doc("subs/"+uid).get();pend=x.exists?Object.values(x.data()):[]}catch(e){}
 const pub=posts.filter(p=>p.by===uid);if(pend.length+pub.length)box.append(el("h3",t("كتاباتي","My writings")));
 pend.forEach(p=>{const d=el("div","","g");d.append(el("b",p.title),el("p","⏳ "+t("بانتظار موافقة المشرف","Awaiting approval")));box.append(d)});
@@ -183,12 +188,12 @@ det.append(el("summary",t("ملف الشخص","Profile")),el("p","🔖 "+(svd.jo
 $("inbox").append(st)}
 subs.forEach(p=>{const d=card(p,true),ok=el("button",t("موافق، انشر","Approve")),no=el("button",t("حذف","Delete"));
 ok.onclick=async()=>{const{phone,email,id,u,...pub}=p;try{await db.doc("posts/"+p.id).set(pub);await drop("subs",p)}catch(e){ok.textContent=t("لم ينجح","Failed")}};no.onclick=()=>drop("subs",p).catch(()=>{});d.append(ok,no);$("inbox").append(d)});
-comments.forEach(c=>{const d=el("div","","g");d.append(el("p",c.text));$("inbox").append(d)});
-$("room").innerHTML="";chat.sort((a,b)=>a.at-b.at).slice(-80).forEach(m=>{const d=el("div","","g msg");d.append(el("b",m.n||"?"),el("span",m.t));if(owner){const x=el("button","🗑");x.onclick=()=>drop("chat",m).catch(()=>{});d.append(x)}$("room").append(d)})}
+comments.forEach(c=>{const d=el("div","","g");d.append(el("p",(c.kind==="q"?"❓ ":"💬 ")+c.text));$("inbox").append(d)});
+$("room").innerHTML="";$("rmn").textContent=t("الغرفة: ","Room: ")+room;gm();chat.filter(m=>(m.r||"عام")===room).sort((a,b)=>a.at-b.at).slice(-80).forEach(m=>{const d=el("div","","g msg");d.append(el("b",m.n||"?"),el("span",m.t));if(owner){const x=el("button","🗑");x.onclick=()=>drop("chat",m).catch(()=>{});d.append(x)}$("room").append(d)})}
 $("psend").onclick=async()=>{const v=[0,1,2,3,4,5,6,7].map(i=>$("f"+i).value.trim());if(!v[0]||!v[2]||!v[3]){$("pmsg").textContent=t("اكتب العنوان والنص والاسم.","Add a title, text and name.");return}
 const[title,summary,text,first,last,insta,phone,email]=v;if(await send("subs",{title,summary,text,first,last,insta,phone,email,cat:+$("fc").value,at:Date.now(),by:uid},"pmsg")){for(let i=0;i<8;i++)$("f"+i).value="";mywr()}};
-$("csend").onclick=async()=>{const x=$("ct").value.trim();if(x&&await send("comments",{text:x},"cmsg"))$("ct").value=""};
-$("chsend").onclick=async()=>{const x=$("cm").value.trim(),n=$("cn").value.trim();if(!x||!n)return;put("cn",n);if(await send("chat",{n,t:x,at:Date.now()},"chmsg"))$("cm").value=""};
+$("csend").onclick=async()=>{const x=$("ct").value.trim();if(x&&await send("comments",{text:x,kind:$("ck").value},"cmsg"))$("ct").value=""};
+$("chsend").onclick=async()=>{const x=$("cm").value.trim(),n=$("cn").value.trim();if(!x||!n)return;put("cn",n);if(await send("chat",{n,t:x,at:Date.now(),r:room},"chmsg")){$("cm").value="";bump("c")}};
 const BESTX=["عقدك النفسية سجنك الأبدي|يوسف الحسني", "جلسات نفسية|د. محمد إبراهيم", "أبي الذي أكره|عماد رشاد عثمان", "أحببت وغدا|عماد رشاد عثمان", "الجلاد تحت جلدي|عماد رشاد عثمان", "مزرعة الحيوان|جورج أورويل", "1984|جورج أورويل", "الداء والدواء|ابن القيم الجوزية", "الطب النبوي|ابن القيم الجوزية", "العادات الذرية|جيمس كلير", "رسائل من القرآن|أدهم شرقاوي", "رسائل من النبي|أدهم شرقاوي", "ليطمئن قلبي|أدهم شرقاوي", "أكتب حتى لا أصاب بالجنون|مريم الحبسي", "أكتب حتى لا أنكسر|مريم الحبسي", "إنني أتعفن رعبا|مريم الحبسي", "نامت الأعين واستيقظت الوحوش|مريم الحبسي", "فاتتني صلاة|إسلام جمال", "إعادة برمجة جهازك العصبي|آنا فيرجسون", "الليالي البيضاء|دوستويفسكي", "الجريمة والعقاب|فيودور دوستويفسكي", "علمتني سورة البقرة|علي بن حسين العلي", "ستوكهولم|شهد قربان", "البارون|شهد قربان", "كل أزرق السماء|ميليسا دا كوستا", "متلازمة فريجولي|منال معشي", "حقل التفاح|منال معشي", "لأنها كيارا|سما سامي", "العرش الأسود|سما سامي", "مملكة الكواليس والضباب|سما سامي", "خوف|أسامة المسلم", "آزر|أحمد آل حمدان", "أبابيل: ملحمة الطين|أحمد آل حمدان", "الزمهرير|أحمد آل حمدان", "آرسس|أحمد آل حمدان", "جومانا|أحمد آل حمدان", "أرض زيكولا|عمرو عبد الحميد", "واحة اليعقوب|عمرو عبد الحميد", "أفضل نسخة منك|مودي عبدربه", "كيف أنظم حياتي|", "قوة الثقة بالنفس|إبراهيم الفقي", "محاط بالنرجسيين|توماس إريكسون", "على شفا حفرة|عبد الرحمن زهير شحادة", "كيف تمسك بزمام القوة|روبرت غرين", "ماجدولين|مصطفى لطفي المنفلوطي", "في قلبي أنثى عبرية|خولة حمدي", "كن لنفسك كل شيء|عمار الشمري", "قواعد العشق الأربعون|إليف شافاق", "الرحيق المختوم|صفي الرحمن المباركفوري", "لا تفرطي في التفكير|سابرينا أليكسيس بندوري", "أيقظ قواك الخفية|أنتوني روبنز", "رسالة إلى الوالد|فرانز كافكا", "ديوان المتنبي|المتنبي", "ديوان مجنون ليلى|مجنون ليلى", "قصص الأنبياء|ابن كثير", "أريد أن أصلي حقا|أحمد خيري العمري", "نظرية التغافل|ميل روبنز", "فن الخطابة|ديل كارنيجي", "إيكادولي|حنان لاشين", "وهل يندم الوامق|عمر الخليل", "عالم صوفي|جوستاين غاردر", "لغات الحب الخمسة|جاري تشابمان", "صيام الدوبامين|ثيبوت موريس", "لماذا يا أمي|سارة النجار", "صاحب الظل الطويل|جين ويبستر", "لا تساوم أبدا|كريس فوس", "القلق الاستباقي|سالي وينستون", "لماذا ننام|ماثيو ووكر", "4000 حقيقة مذهلة|جايلز براندريث", "خلاصة علم النفس|أحمد فؤاد الأهواني", "ساق البامبو|سعود السنعوسي", "أولاد حارتنا|نجيب محفوظ", "ثلاثية القاهرة|نجيب محفوظ", "موسم الهجرة إلى الشمال|الطيب صالح", "رجال في الشمس|غسان كنفاني", "الفيل الأزرق|أحمد مراد", "ظل الأفعى|يوسف زيدان", "The Psychology of Money|Morgan Housel", "The Alchemist|Paulo Coelho"];
 let CAT={};const CATP=fetch("books/catalog.json").then(r=>r.ok?r.json():{}).then(j=>{CAT=j||{}}).catch(()=>{});
 const FREE=[["مغامرات شارلوك هولمز", "The Adventures of Sherlock Holmes", "Arthur Conan Doyle", 1661], ["جين إير", "Jane Eyre", "Charlotte Brontë", 1260], ["مرتفعات وذرينغ", "Wuthering Heights", "Emily Brontë", 768], ["صورة دوريان غراي", "The Picture of Dorian Gray", "Oscar Wilde", 174], ["دكتور جيكل ومستر هايد", "Strange Case of Dr Jekyll and Mr Hyde", "Robert Louis Stevenson", 43], ["آلة الزمن", "The Time Machine", "H.G. Wells", 35], ["حرب العوالم", "The War of the Worlds", "H.G. Wells", 36], ["عشرون ألف فرسخ تحت الماء", "Twenty Thousand Leagues Under the Seas", "Jules Verne", 164], ["حول العالم في ثمانين يوما", "Around the World in 80 Days", "Jules Verne", 103], ["موبي ديك", "Moby-Dick", "Herman Melville", 2701], ["الفرسان الثلاثة", "The Three Musketeers", "Alexandre Dumas", 1257], ["قصة مدينتين", "A Tale of Two Cities", "Charles Dickens", 98], ["نداء البرية", "The Call of the Wild", "Jack London", 215], ["كتاب الأدغال", "The Jungle Book", "Rudyard Kipling", 236], ["روبنسون كروزو", "Robinson Crusoe", "Daniel Defoe", 521], ["آمال عظيمة", "Great Expectations", "Charles Dickens", 1400], ["نساء صغيرات", "Little Women", "Louisa May Alcott", 514], ["مغامرات توم سوير", "The Adventures of Tom Sawyer", "Mark Twain", 74], ["مغامرات هكلبري فن", "Adventures of Huckleberry Finn", "Mark Twain", 76], ["فن الحرب", "The Art of War", "Sun Tzu", 132], ["التأملات", "Meditations", "Marcus Aurelius", 2680], ["هكذا تكلم زرادشت", "Thus Spake Zarathustra", "Friedrich Nietzsche", 1998], ["الأمير", "The Prince", "Niccolò Machiavelli", 1232], ["آنا كارينينا", "Anna Karenina", "Leo Tolstoy", 1399], ["الإخوة كارامازوف", "The Brothers Karamazov", "Fyodor Dostoyevsky", 28054], ["دون كيخوته", "Don Quixote", "Miguel de Cervantes", 996], ["جزيرة الكنز", "Treasure Island", "Robert Louis Stevenson", 120], ["أليس في بلاد العجائب", "Alice's Adventures in Wonderland", "Lewis Carroll", 11], ["البؤساء", "Les Misérables", "Victor Hugo", 135]];
@@ -197,8 +202,8 @@ const rurl=q=>READ[q]?"https://www.gutenberg.org/cache/epub/"+READ[q]+"/pg"+READ
 const GC=[["#ff2e74","#3a0b52"],["#00c9a7","#0b3a5c"],["#f7971e","#7a1f5c"],["#7b2cff","#1d0b36"],["#36d1dc","#5b2c83"],["#11998e","#1d0b36"]];
 const GR=["linear-gradient(160deg,#ff2e74,#3a0b52)","linear-gradient(160deg,#00c9a7,#0b3a5c)","linear-gradient(160deg,#ffb347,#7a1f5c)","linear-gradient(160deg,#7b2cff,#0a0618)","linear-gradient(160deg,#ff6b6b,#2b1055)","linear-gradient(160deg,#36d1dc,#5b2c83)","linear-gradient(160deg,#f7971e,#3a0b52)","linear-gradient(160deg,#11998e,#1d0b36)"];
 let pool=[],pi=0,fn=0,io;
-function mkPool(){pool=[];PICKS.forEach((c,ci)=>{c[2].forEach((b,i)=>pool.push({t:b[en?1:0],a:b[2],q:/[ا-ي]/.test(b[2])?b[0]:b[1],g:c[en?1:0],k:"c"+ci+"_"+i}));});
-FREE.forEach((f,i)=>pool.push({t:f[en?1:0],a:f[2],q:f[1],g:"🆓 "+t("للقراءة المجانية","Free to read"),k:"f"+i}));
+function mkPool(){pool=[];PICKS.forEach((c,ci)=>{c[2].forEach((b,i)=>pool.push({t:b[en?1:0],a:b[2],q:/[ا-ي]/.test(b[2])?b[0]:b[1],g:c[en?1:0],ci,k:"c"+ci+"_"+i}));});
+FREE.forEach((f,i)=>pool.push({t:f[en?1:0],a:f[2],q:f[1],g:"📚 "+t("كلاسيكيات","Classics"),k:"f"+i}));
 BESTX.forEach((x,i)=>{const[a,b]=x.split("|");pool.push({t:a,a:b,q:a,g:"🔥 "+t("الأكثر قراءة","Most read"),k:"s"+i})});
 for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}pi=0}
 async function coverFor(it){const key="cv:"+it.k;try{const c=localStorage.getItem(key);if(c)return c}catch(e){}let u=null;
@@ -208,13 +213,56 @@ if(u)try{localStorage.setItem(key,u)}catch(e){}return u}
 function fslide(it,n){const d=el("section","","slide");d.style.background=GR[n%GR.length];
 const w=el("div","","cvw"),g=el("div","","gc"),c=GC[n%GC.length];g.style.background="linear-gradient(160deg,"+c[0]+","+c[1]+")";g.append(el("span",it.t),el("small",it.a));w.append(g);
 coverFor(it).then(u=>{if(!u)return;const i=new Image();i.alt=it.t;i.decoding="async";i.onload=()=>w.replaceChildren(i);i.src=u}).catch(()=>{});
-d.append(el("span",it.g,"tag"),w,el("h2",it.t),el("p",it.a));
-const a=el("div","","acts"),f0=()=>CAT[it.q]||CAT[it.t],u=rurl(it.q),ok=f0()||u,r=el("a",ok?"📖":"📩");r.href=u||"https://ig.me/m/jaykob_dn";r.target="_blank";r.rel="noopener";r.onclick=e=>{const f=f0();if(f){e.preventDefault();read(f,it.k,it.t)}};r.setAttribute("aria-label",ok?t("اقرأ","Read"):t("اطلبه","Request"));a.append(r);
-if(uid&&db){const s=el("button",mylib[it.k]?"✅":"🔖");s.setAttribute("aria-label",t("حفظ","Save"));s.onclick=()=>mut("lib",o=>{if(o[it.k])delete o[it.k];else o[it.k]={t:it.t,a:it.a,q:it.q,at:Date.now()};mylib=o;return o}).then(()=>{s.textContent=mylib[it.k]?"✅":"🔖";mine();pstat()}).catch(()=>{});a.append(s)}
+const rv=el("p","","rv");rv.dataset.rk=it.k;d.append(el("span",it.g,"tag"),w,el("h2",it.t),el("p",it.a),rv);
+const a=el("div","","acts"),f0=()=>CAT[it.q]||CAT[it.t],ab=(ic,lb,fn)=>{const b=el("button",ic);b.setAttribute("aria-label",lb);b.onclick=fn;a.append(b);return b};
+if(f0())ab("📖",t("اقرأ","Read"),()=>read(f0(),it.k,it.t));
+if(uid&&db)ab(mylib[it.k]?"✅":"🔖",t("أضف لقائمتي","Add to my list"),function(){const s=this;mut("lib",o=>{if(o[it.k])delete o[it.k];else o[it.k]={t:it.t,a:it.a,q:it.q,at:Date.now()};mylib=o;return o}).then(()=>{s.textContent=mylib[it.k]?"✅":"🔖";mine();pstat()}).catch(()=>{})});
+if(uid&&db)ab("⭐",t("قيّم","Review"),()=>askRev(it));
+if(uid&&db)ab("💬",t("نقاش","Discuss"),()=>{setRoom(it.t);go("vchat")});
 d.append(a);return d}
 function more(n){for(let i=0;i<n;i++){if(pi>=pool.length)mkPool();$("feed").append(fslide(pool[pi++],fn++))}}
 function feedInit(){$("feed").innerHTML="";mkPool();fn=0;more(6);if(!io){io=new IntersectionObserver(e=>{if(e[0].isIntersecting)more(6)},{root:$("home"),rootMargin:"900px"});io.observe($("sent"))}}
 CATP.then(()=>{if(pool.length)feedInit()});
+let room="عام",meName="",lastPts=-1,quotes=[],week=null,revs=[],pubs=[],rvS=0,rvIt=null,tm=0,ti=0,ac=null,nsr=null;
+function setRoom(r){room=r;lists()}
+$("rmg").onclick=()=>setRoom("عام");
+function bump(k){if(!db||!uid)return;const d=new Date(),ds=d.toISOString().slice(0,10).replace(/-/g,""),wk=ds.slice(0,4)+"W"+Math.ceil((d-new Date(d.getFullYear(),0,1))/6048e5);
+mut("counts",o=>{o["y"+ds]=true;if(k==="r"){o["w"+wk]=(o["w"+wk]||0)+1;o["m"+ds.slice(0,6)]=(o["m"+ds.slice(0,6)]||0)+1}if(d.getHours()>=22||d.getHours()<5)o.bn=true;return o}).catch(()=>{})}
+function readText(p){cur=p.title;$("reader").hidden=false;const pg=$("pages");pg.replaceChildren();const a=el("article");a.style.cssText="max-width:700px;margin:auto;color:#eee;font:1.2rem/2 Amiri,serif;white-space:pre-wrap;padding:16px";a.append(el("h2",p.title),el("p",p.first+" "+p.last),el("p",p.text));pg.append(a);bump("r")}
+function askRev(it){rvIt=it;rvS=0;$("dt").textContent=it.t;$("ds").innerHTML="";for(let v=1;v<=5;v++){const b=el("button","★");b.style.opacity=.35;b.onclick=()=>{rvS=v;[...$("ds").children].forEach((x,i)=>x.style.opacity=i<v?1:.35)};$("ds").append(b)}$("dx").placeholder=t("مراجعة قصيرة (اختياري)","Short review (optional)");$("dok").textContent=t("نشر","Post");$("dlg").hidden=false}
+$("dno").onclick=()=>$("dlg").hidden=true;
+$("dok").onclick=async()=>{if(!rvS)return;const k=rvIt.k;try{await mut("rev",o=>(o[k]={s:rvS,t:$("dx").value.trim(),n:meName,at:Date.now()},o));$("dlg").hidden=true;$("dx").value=""}catch(e){}};
+function revUI(){document.querySelectorAll("[data-rk]").forEach(p=>{const l=revs.filter(r=>r.id===p.dataset.rk);if(!l.length){p.textContent="";return}const av=(l.reduce((a,r)=>a+r.s,0)/l.length).toFixed(1),la=l.filter(r=>r.t).sort((a,b)=>b.at-a.at)[0];p.textContent="★ "+av+" ("+l.length+")"+(la?"  “"+la.t.slice(0,80)+"”"+(la.n?" — "+la.n:""):"")})}
+function feedTop(){const tp=$("top");tp.innerHTML="";
+if(quotes.length){const q=quotes[Math.floor(Date.now()/864e5)%quotes.length],s=el("section","","slide"),c=el("div","","qcard");s.style.background="linear-gradient(160deg,#1d0b36,#7b2cff 60%,#ff2e74)";c.append(el("p","“"+q.t+"”","qt"),el("small","— "+(q.b||"عقبة دنداني")));s.append(el("span","💬 "+t("اقتباس اليوم","Quote of the day"),"tag"),c);tp.append(s)}
+if(week&&week.title){const s=fslide({t:week.title,a:week.author||"",q:week.title,g:"📌 "+t("كتاب الأسبوع","Book of the week"),k:"wk"},1);s.insertBefore(el("p",week.note||""),s.querySelector(".rv"));tp.append(s)}
+revUI();ownerLists()}
+function ownerInit(){const o=$("otools");o.innerHTML="";const g=el("div","","g"),qt=el("textarea"),qb=el("input"),qk=el("button",t("إضافة اقتباس","Add quote"));qt.rows=3;qt.placeholder=t("نص الاقتباس","Quote");qb.placeholder=t("من أي رواية؟","From which novel?");
+qk.onclick=()=>{if(qt.value.trim())db.doc("quotes/"+uniq()).set({t:qt.value.trim(),b:qb.value.trim(),at:Date.now()}).then(()=>{qt.value="";qb.value=""}).catch(()=>{})};
+const q2=el("div");q2.id="oq";g.append(el("h3","💬 "+t("الاقتباسات","Quotes")),qt,qb,qk,q2);
+const w=el("div","","g"),wt=el("input"),wa=el("input"),wn=el("textarea"),wk=el("button",t("حفظ","Save"));wt.placeholder=t("عنوان الكتاب","Title");wa.placeholder=t("المؤلف","Author");wn.rows=2;wn.placeholder=t("تعليقك على الكتاب","Your note");
+wk.onclick=()=>{if(wt.value.trim())db.doc("cfg/week").set({title:wt.value.trim(),author:wa.value.trim(),note:wn.value.trim()}).catch(()=>{})};
+w.append(el("h3","📌 "+t("كتاب الأسبوع","Book of the week")),wt,wa,wn,wk);
+const r=el("div","","g");r.id="orv";o.append(g,w,r)}
+function ownerLists(){if(!owner)return;const q=$("oq"),r=$("orv");if(!q||!r)return;q.innerHTML="";quotes.forEach(x=>{const d=el("div","","bk");const b=el("button","🗑");b.onclick=()=>db.doc("quotes/"+x.id).delete();d.append(el("span",x.t.slice(0,60)),b);q.append(d)});
+r.innerHTML="";r.append(el("h3","⭐ "+t("المراجعات","Reviews")));revs.slice().sort((a,b)=>b.at-a.at).slice(0,20).forEach(x=>{const d=el("div","","bk"),b=el("button","🗑");b.onclick=()=>drop("rev",x).catch(()=>{});d.append(el("span","★"+x.s+" "+(x.t||"")+" — "+(x.n||"")),b);r.append(d)})}
+function noise(on){if(on&&!nsr){ac=ac||new AudioContext();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}nsr=ac.createBufferSource();nsr.buffer=b;nsr.loop=true;const g=ac.createGain();g.gain.value=.4;nsr.connect(g).connect(ac.destination);nsr.start()}else if(!on&&nsr){nsr.stop();nsr=null}}
+function tick(){const s=Math.floor((Date.now()-tm)/1e3),x=$("tmr");if(x)x.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function gm(){const box=$("gm");if(!box||!uid)return;box.innerHTML="";const c=counts[uid]||{},ks=Object.keys(c),now=new Date(),ds=x=>x.toISOString().slice(0,10).replace(/-/g,"");
+let st=0,dd=new Date();if(!c["y"+ds(dd)])dd.setDate(dd.getDate()-1);while(c["y"+ds(dd)]){st++;dd.setDate(dd.getDate()-1)}
+const wk=ds(now).slice(0,4)+"W"+Math.ceil((now-new Date(now.getFullYear(),0,1))/6048e5),goal=+(get("goal")||3),wr=c["w"+wk]||0,mr=c["m"+ds(now).slice(0,6)]||0,nr=ks.filter(y=>y[0]==="r").length,ns=ks.filter(y=>y[0]==="d").length+Object.keys(mylib).length,nv=revs.filter(r=>r.u===uid).length,days=ks.filter(y=>y[0]==="y").length,pts=nr*3+ns+nv*2+days;
+const bd=[["🌱",nr>=1,"قارئ مبتدئ","Beginner"],["🌙",c.bn,"قارئ ليلي","Night reader"],["✍️",nv>=3,"ناقد","Critic"],["🏅",mr>=3,"متحدي الشهر","Month challenger"],["🔥",st>=7,"7 أيام متتالية","7-day streak"]].filter(x=>x[1]);
+const g=el("div","","g");g.append(el("h3","🔥 "+t("سلسلتك: ","Streak: ")+st+" "+t("يوم","days")),el("p","🎯 "+t("هدف الأسبوع (قراءات): ","Weekly goal (reads): ")+wr+"/"+goal),el("p","🏅 "+t("تحدي الشهر: اقرأ 3 كتب — ","Monthly challenge: read 3 — ")+Math.min(mr,3)+"/3"),el("p",bd.map(x=>x[0]+" "+t(x[2],x[3])).join("   ")||t("لا شارات بعد","No badges yet")));
+const gb=el("button","🎯 "+t("غيّر الهدف","Change goal"));gb.onclick=()=>{put("goal",goal>=7?1:goal+1);gm()};
+const tb=el("button",ti?"⏹ "+t("إنهاء الجلسة","End session"):"⏱ "+t("ابدأ جلسة قراءة","Start a session")),tr=el("span","","m");tr.id="tmr";
+tb.onclick=()=>{if(ti){clearInterval(ti);ti=0;noise(false)}else{tm=Date.now();ti=setInterval(tick,1e3)}gm()};
+const nb=el("button","🌧 "+t("صوت هادئ","Calm sound"));nb.onclick=()=>noise(!nsr);g.append(gb,tb,nb,tr);box.append(g);tick();
+if(db){const lb=el("div","","g");lb.append(el("h3","🏆 "+t("المتصدرون (الاسم الأول فقط)","Leaderboard (first names only)")));pubs.slice().sort((a,b)=>b.p-a.p).slice(0,10).forEach((p,i)=>{const r=el("div","","bk");r.append(el("span",(i+1)+". "+(p.n||"—")+(p.id===uid?" ← "+t("أنت","you"):"")),el("b",p.p+" "+t("نقطة","pts")));lb.append(r)});box.append(lb)}
+if(db&&pts!==lastPts&&meName){lastPts=pts;db.doc("pub/"+uid).set({n:meName,p:pts}).catch(()=>{})}}
+function quiz(){const box=$("shelf");let step=0,ans=[];const Q=[["ما مزاجك اليوم؟","Your mood?",[["مشوّق وغامض","Thrilling",[2,3,1,6]],["رومانسي","Romantic",[0]],["أريد أن أتعلم","Learn",[8,10,11,12]],["روحاني","Spiritual",[9]]]],["بأي لغة تقرأ؟","Language?",[["العربية","Arabic","ar"],["English","English","en"]]],["ماذا تفضّل؟","Prefer?",[["الأكثر شهرة","Most popular","s"],["كلاسيكي","Classic","c"]]]];
+const res=()=>{const ar=ans[1]==="ar",pop=ans[2]==="s";let c=pool.filter(p=>pop?p.k[0]==="s":((p.ci!==undefined&&ans[0].includes(p.ci))||p.k[0]==="f"));const l=c.filter(p=>/[ا-ي]/.test(p.t)===ar);c=l.length?l:c;if(!c.length)c=pool;box.innerHTML="";box.append(el("h3","🎯 "+t("اقتراحي لك","My pick")),fslide(c[Math.floor(Math.random()*c.length)],3));revUI()};
+const dr=()=>{box.innerHTML="";if(step>=3)return res();const q=Q[step],g=el("div","","g");g.append(el("h3",t(q[0],q[1])));q[2].forEach(o=>{const b=el("button",t(o[0],o[1]));b.style.margin="4px";b.onclick=()=>{ans.push(o[2]);step++;dr()};g.append(b)});box.append(g)};dr()}
+$("qz").onclick=quiz;
 function draw(){R.lang=en?"en":"ar";R.dir=en?"ltr":"rtl";
 document.querySelectorAll("[data-en]").forEach(e=>{e.dataset.ar??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.ar});
 document.querySelectorAll("[data-ph]").forEach(e=>{e.dataset.pa??=e.placeholder;e.placeholder=en?e.dataset.ph:e.dataset.pa});
@@ -227,11 +275,15 @@ $("cn").value=get("cn")||"";R.dataset.theme="dark";draw();
 window.boot=async()=>{const use=n=>window.claude?.use(n);
 const u=await use("user");assets=await use("assets");db=await use("db");
 if(u){uid=await u.id();owner=await u.isOwner()}
-if(db&&uid){try{const nm=await u.name(),em=await u.email();$("prof").prepend(el("b",nm||"—"),el("br"),el("span",em||"","m"));await mut("visits",o=>{o.first??=Date.now();o.last=Date.now();o.n=nm;o.e=em;return o})}catch(e){}loadLib()}
+if(db&&uid){try{const nm=await u.name(),em=await u.email();$("prof").prepend(el("b",nm||"—"),el("br"),el("span",em||"","m"));meName=(nm||"").split(" ")[0];await mut("visits",o=>{o.first??=Date.now();o.last=Date.now();o.n=nm;o.e=em;return o})}catch(e){}loadLib();bump("v");if(owner)ownerInit()}
 if(db){files={b1:"books/b1.pdf",b2:"books/b2.pdf"};mine();
 db.collection("counts").onSnapshot(s=>{counts={};s.docs.forEach(d=>counts[d.id]=d.data());mine()});
 db.collection("posts").onSnapshot(q=>{posts=rows(q);lists()});
 db.collection("chat").onSnapshot(q=>{chat=flat(q);lists()});
+db.collection("quotes").onSnapshot(q=>{quotes=rows(q);feedTop()});
+db.collection("cfg").onSnapshot(q=>{week=rows(q).find(x=>x.id==="week")||null;feedTop()});
+db.collection("rev").onSnapshot(q=>{revs=flat(q);feedTop();gm()});
+db.collection("pub").onSnapshot(q=>{pubs=rows(q);gm()});
 if(owner){$("tadmin").hidden=false;db.collection("visits").onSnapshot(q=>{visits=rows(q);lists()});db.collection("lib").onSnapshot(q=>{libs=rows(q);lists()});db.collection("subs").onSnapshot(q=>{subs=flat(q);lists()});db.collection("comments").onSnapshot(q=>{comments=flat(q);lists()})}}
 draw()};
 </script>
